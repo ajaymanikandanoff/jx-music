@@ -8,7 +8,7 @@ window.JX_RELEASES = {
   versionTag: 'v1.1.1 / v1.0.0',
   releaseDate: 'December 2026',
   webPlayerUrl: 'https://jx-music-web.vercel.app',
-  githubRepoUrl: 'https://github.com/ajaymanikandanoff/music',
+  githubRepoUrl: 'https://github.com/ajaymanikandanoff/jx-music',
 
   downloads: [
     {
