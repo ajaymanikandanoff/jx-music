@@ -66,24 +66,38 @@ export function NowPlayingOverlay({
       .catch(() => setDnaData({ loading: false, data: null }));
   }, [track?.id, rightTab]);
 
-  // Live Neon Audio Spectrum Visualizer
+  // Live Neon Audio Spectrum Visualizer (with smooth ambient wave during cloud fallback)
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !player.analyser) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const bufferLen = player.analyser.frequencyBinCount;
+    const bufferLen = player.analyser?.frequencyBinCount || 64;
     const dataArray = new Uint8Array(bufferLen);
     let rafId;
+    let phase = 0;
 
     const render = () => {
       rafId = requestAnimationFrame(render);
-      player.analyser.getByteFrequencyData(dataArray);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const useDirectAnalyser = player.analyser && !player.usingFallbackEngine;
+      if (useDirectAnalyser) {
+        player.analyser.getByteFrequencyData(dataArray);
+      } else if (player.isPlaying) {
+        phase += 0.08;
+      }
 
       const bars = 36;
       const barWidth = canvas.width / bars;
       for (let i = 0; i < bars; i++) {
-        const val = dataArray[i] || 0;
+        let val = 10;
+        if (useDirectAnalyser) {
+          val = dataArray[i] || 0;
+        } else if (player.isPlaying) {
+          const wave = Math.sin(phase + i * 0.45) * 0.5 + 0.5;
+          const wave2 = Math.cos(phase * 1.4 - i * 0.3) * 0.5 + 0.5;
+          val = Math.round(40 + wave * wave2 * 185);
+        }
         const height = Math.max(4, (val / 255) * canvas.height);
         const x = i * barWidth;
         const y = canvas.height - height;
@@ -98,7 +112,7 @@ export function NowPlayingOverlay({
 
     render();
     return () => cancelAnimationFrame(rafId);
-  }, [player.analyser, settings?.accentColor, player.isPlaying]);
+  }, [player.analyser, player.usingFallbackEngine, settings?.accentColor, player.isPlaying]);
 
   // Active synced lyric index
   const currentMs = player.currentTime * 1000;
