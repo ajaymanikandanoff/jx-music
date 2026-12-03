@@ -1,0 +1,25 @@
+{
+  "name": "JX Music — Neon Edition",
+  "short_name": "JX Music",
+  "description": "JX Music Neon Edition — Ad-free YouTube Music streaming, synced lyrics & 10-band EQ",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/jx-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/jx-logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
