@@ -36,6 +36,5 @@ captures/
 Thumbs.db
 *.log
 
-# Unrelated local scratch folder & standalone jx-music release repo
+# Unrelated local scratch folder
 New folder/
-jx-music-site/
