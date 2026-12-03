@@ -1,0 +1,10 @@
+node_modules
+release
+electron
+build
+*.exe
+*.apk
+*.lnk
+*.vbs
+*.bat
+.vercel
