@@ -62,8 +62,8 @@ window.JX_RELEASES = {
         'Supports MP3, FLAC, WAV, M4A, OGG local laptop files',
         'Export / import JSON library backups anytime',
       ],
-      driveUrl: '', // Paste Google Drive link for JX Music.exe
-      teraboxUrl: '', // Paste TeraBox link for JX Music.exe
+      driveUrl: 'https://drive.usercontent.google.com/download?id=1WYsu1w9VcIx6S86aHZgsyBff5iDK_kb8&export=download&confirm=t',
+      teraboxUrl: '',
     },
   ],
 };
