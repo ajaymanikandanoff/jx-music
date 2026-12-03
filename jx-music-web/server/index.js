@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { Innertube, UniversalCache } from 'youtubei.js';
 import { resolveAudioStream, clearStreamCache } from './innertubeStream.js';
@@ -436,25 +438,120 @@ async function pipeUpstreamBody(upstream, req, res) {
   }
 }
 
-// Download Track to Laptop
+// Resolve ffmpeg binary (prefers bundled ffmpeg-static, falls back to system PATH)
+let cachedFfmpegPath;
+async function getFfmpegPath() {
+  if (cachedFfmpegPath !== undefined) return cachedFfmpegPath;
+  try {
+    const mod = await import('ffmpeg-static');
+    if (mod?.default) {
+      await fs.access(mod.default);
+      cachedFfmpegPath = mod.default;
+      return cachedFfmpegPath;
+    }
+  } catch {
+    // optional dependency absent on serverless
+  }
+  cachedFfmpegPath = process.env.FFMPEG_PATH || null;
+  return cachedFfmpegPath;
+}
+
+function transcodeUpstreamAudio(upstream, req, res, ffmpegPath, format) {
+  return new Promise((resolve, reject) => {
+    const args =
+      format === 'mp3'
+        ? ['-hide_banner', '-loglevel', 'error', '-i', 'pipe:0', '-vn', '-c:a', 'libmp3lame', '-b:a', '320k', '-id3v2_version', '3', '-f', 'mp3', 'pipe:1']
+        : ['-hide_banner', '-loglevel', 'error', '-i', 'pipe:0', '-vn', '-c:a', 'aac', '-b:a', '256k', '-movflags', 'frag_keyframe+empty_moov', '-f', 'mp4', 'pipe:1'];
+
+    const ff = spawn(ffmpegPath, args, { stdio: ['pipe', 'pipe', 'pipe'] });
+    let stderr = '';
+    let aborted = false;
+    ff.stderr.on('data', (chunk) => {
+      stderr += chunk.toString();
+    });
+
+    const cleanup = () => {
+      aborted = true;
+      if (!ff.killed) ff.kill('SIGKILL');
+    };
+    req.on('close', cleanup);
+
+    ff.on('error', (err) => {
+      req.off('close', cleanup);
+      if (!aborted) reject(err);
+      else resolve();
+    });
+
+    ff.on('close', (code) => {
+      req.off('close', cleanup);
+      if (aborted) {
+        if (!res.writableEnded) res.end();
+        resolve();
+        return;
+      }
+      if (code !== 0 && !res.writableEnded) {
+        reject(new Error(stderr.trim() || `ffmpeg exited with code ${code}`));
+      } else {
+        if (!res.writableEnded) res.end();
+        resolve();
+      }
+    });
+
+    ff.stdout.pipe(res, { end: false });
+
+    if (upstream.body) {
+      const nodeIn = Readable.fromWeb(upstream.body);
+      nodeIn.on('error', () => cleanup());
+      ff.stdin.on('error', () => {});
+      nodeIn.pipe(ff.stdin);
+    } else {
+      ff.stdin.end();
+    }
+  });
+}
+
+// Download Track to Laptop (supports ?format=mp3 or ?format=m4a)
 app.get('/api/download', async (req, res) => {
   const videoId = req.query.videoId;
+  const format = String(req.query.format || 'm4a').toLowerCase() === 'mp3' ? 'mp3' : 'm4a';
   const title = (req.query.title || 'track').replace(/[<>:"/\\|?*]+/g, '').trim() || 'track';
   if (!videoId) return res.status(400).json({ error: 'Missing videoId' });
 
   try {
     const instance = await getYT();
-    const streamInfo = await resolveAudioStream(videoId, 'high', instance);
+    const streamInfo = await resolveAudioStream(videoId, 'high', instance, {
+      preferredContainer: format === 'm4a' ? 'm4a' : 'any',
+    });
     const upstream = await fetch(streamInfo.url, { headers: streamInfo.mediaHeaders });
     if (!upstream.ok) return res.status(502).send('Failed to download track');
 
-    const ext = streamInfo.mimeType.includes('webm') ? 'webm' : 'm4a';
-    res.setHeader('Content-Type', streamInfo.mimeType || 'audio/mp4');
-    res.setHeader('Content-Disposition', `attachment; filename="${title}.${ext}"`);
-    const contentLength = upstream.headers.get('content-length');
-    if (contentLength) res.setHeader('Content-Length', contentLength);
+    const isAlreadyM4a = streamInfo.mimeType.includes('audio/mp4');
+    if (format === 'm4a' && isAlreadyM4a) {
+      res.setHeader('Content-Type', 'audio/mp4');
+      res.setHeader('Content-Disposition', `attachment; filename="${title}.m4a"`);
+      const contentLength = upstream.headers.get('content-length');
+      if (contentLength) res.setHeader('Content-Length', contentLength);
+      await pipeUpstreamBody(upstream, req, res);
+      return;
+    }
 
-    await pipeUpstreamBody(upstream, req, res);
+    const ffmpegPath = await getFfmpegPath();
+    if (!ffmpegPath) {
+      if (format === 'm4a') {
+        const ext = streamInfo.mimeType.includes('webm') ? 'webm' : 'm4a';
+        res.setHeader('Content-Type', streamInfo.mimeType || 'audio/mp4');
+        res.setHeader('Content-Disposition', `attachment; filename="${title}.${ext}"`);
+        await pipeUpstreamBody(upstream, req, res);
+        return;
+      }
+      return res.status(501).json({
+        error: 'MP3 conversion requires local server or desktop app with ffmpeg installed.',
+      });
+    }
+
+    res.setHeader('Content-Type', format === 'mp3' ? 'audio/mpeg' : 'audio/mp4');
+    res.setHeader('Content-Disposition', `attachment; filename="${title}.${format}"`);
+    await transcodeUpstreamAudio(upstream, req, res, ffmpegPath, format);
   } catch (err) {
     console.error('Download error:', err);
     if (!res.headersSent) {
