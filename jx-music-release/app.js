@@ -1,7 +1,6 @@
 (function () {
   const cfg = window.JX_RELEASES || { downloads: [] };
 
-  // Allow quick query-string overrides for testing mirror links: ?apk=...&setup=...&portable=...
   const params = new URLSearchParams(window.location.search);
   const overrideMap = {
     'android-apk': params.get('apk'),
@@ -28,10 +27,10 @@
   const noticeBody = document.getElementById('notice-body');
   const closeBtn = document.getElementById('notice-close');
 
-  const showPendingNotice = (item, mirrorName) => {
+  const showPendingNotice = (item) => {
     if (!modal) return;
-    noticeTitle.textContent = `${item.fileName} (${mirrorName})`;
-    noticeBody.innerHTML = `The <strong>${mirrorName}</strong> link for <code>${item.fileName}</code> hasn't been added yet. Upload the file to Google Drive or TeraBox and paste its URL in <code>downloads-config.js</code>.`;
+    noticeTitle.textContent = `${item.fileName}`;
+    noticeBody.innerHTML = `The download link for <code>${item.fileName}</code> hasn't been configured yet. Set its URL in <code>downloads-config.js</code> to activate.`;
     modal.classList.remove('hidden');
   };
 
@@ -44,10 +43,7 @@
   if (!container) return;
 
   for (const item of cfg.downloads || []) {
-    const overrideUrl = overrideMap[item.id] || '';
-    const driveUrl = overrideUrl || item.driveUrl || '';
-    const teraboxUrl = item.teraboxUrl || '';
-    const primaryUrl = driveUrl || teraboxUrl;
+    const primaryUrl = overrideMap[item.id] || item.driveUrl || item.teraboxUrl || '';
 
     const card = document.createElement('article');
     card.id = item.id;
@@ -70,55 +66,18 @@
         <a
           class="btn-primary ${primaryUrl ? '' : 'btn-pending'}"
           href="${primaryUrl || '#'}"
-          ${primaryUrl ? 'target="_blank" rel="noreferrer"' : ''}
+          ${primaryUrl ? `download="${item.fileName}"` : ''}
           data-action="primary"
         >
-          ${primaryUrl ? `Download ${item.platform}` : `Download ${item.fileName} (Link Soon)`}
+          ${primaryUrl ? `Download ${item.fileName}` : `Download ${item.fileName} (Soon)`}
         </a>
-        <div class="mirror-row">
-          <a
-            class="btn-ghost btn-sm ${driveUrl ? '' : 'btn-pending'}"
-            href="${driveUrl || '#'}"
-            ${driveUrl ? 'target="_blank" rel="noreferrer"' : ''}
-            data-action="drive"
-          >
-            Google Drive
-          </a>
-          <a
-            class="btn-ghost btn-sm ${teraboxUrl ? '' : 'btn-pending'}"
-            href="${teraboxUrl || '#'}"
-            ${teraboxUrl ? 'target="_blank" rel="noreferrer"' : ''}
-            data-action="terabox"
-          >
-            TeraBox
-          </a>
-        </div>
-        <div class="mirror-status">
-          ${
-            primaryUrl
-              ? 'Mirror active • Ready to download'
-              : 'Ready for Google Drive / TeraBox link in downloads-config.js'
-          }
-        </div>
       </div>
     `;
 
     card.querySelector('[data-action="primary"]')?.addEventListener('click', (e) => {
       if (!primaryUrl) {
         e.preventDefault();
-        showPendingNotice(item, 'Google Drive / TeraBox');
-      }
-    });
-    card.querySelector('[data-action="drive"]')?.addEventListener('click', (e) => {
-      if (!driveUrl) {
-        e.preventDefault();
-        showPendingNotice(item, 'Google Drive');
-      }
-    });
-    card.querySelector('[data-action="terabox"]')?.addEventListener('click', (e) => {
-      if (!teraboxUrl) {
-        e.preventDefault();
-        showPendingNotice(item, 'TeraBox');
+        showPendingNotice(item);
       }
     });
 
