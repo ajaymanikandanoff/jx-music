@@ -1,0 +1,41 @@
+# Compiled release binaries (hosted externally via Drive / TeraBox)
+*.apk
+*.aab
+*.exe
+*.exe.blockmap
+*.msi
+*.dmg
+*.lnk
+
+# Node / Web / Electron build artifacts
+node_modules/
+**/node_modules/
+jx-music-web/dist/
+jx-music-web/release/
+.vercel/
+**/.vercel/
+
+# Android / Gradle build & local config
+*.iml
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+.idea/
+.cxx/
+.externalNativeBuild/
+local.properties
+**/local.properties
+build/
+**/build/
+**/bin/
+captures/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Unrelated local scratch folder & standalone jx-music release repo
+New folder/
+jx-music-site/
