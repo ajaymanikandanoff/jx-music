@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: jx-music-web
+    runtime: node
+    rootDir: jx-music-web
+    plan: free
+    buildCommand: ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: jx-music-release
+    runtime: static
+    rootDir: jx-music-release
+    staticPublishPath: .
