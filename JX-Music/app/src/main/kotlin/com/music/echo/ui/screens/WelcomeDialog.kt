@@ -59,13 +59,6 @@ fun WelcomeDialog(onDismissRequest: () -> Unit) {
 
         WelcomeSectionCard(title = "Developer") {
           WelcomeActionRow(
-            icon = painterResource(R.drawable.website),
-            title = "Website",
-            subtitle = "ajay-codespace.vercel.app",
-            onClick = { uriHandler.openUri("https://ajay-codespace.vercel.app") }
-          )
-          WelcomeDivider()
-          WelcomeActionRow(
             icon = painterResource(R.drawable.github),
             title = "GitHub",
             subtitle = "ajaymanikandanoff",
