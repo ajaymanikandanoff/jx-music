@@ -1,0 +1,23 @@
+{
+  "liked": [],
+  "history": [],
+  "playlists": [
+    {
+      "id": "jx-favorites",
+      "name": "JX Neon Favorites",
+      "description": "Your handpicked neon tracks",
+      "songs": [],
+      "createdAt": 1796010855276
+    }
+  ],
+  "settings": {
+    "playerStyle": "apple-glass",
+    "audioQuality": "high",
+    "autoRadio": true,
+    "accentColor": "#CCFF00",
+    "eqPreset": "JX Neon Boost",
+    "eqBands": [5, 4, 2, 0, -1, 1, 3, 4, 5, 4],
+    "playbackRate": 1,
+    "crossfade": false
+  }
+}
