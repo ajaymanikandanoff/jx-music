@@ -26,7 +26,7 @@ window.JX_RELEASES = {
         'Word-by-word synced lyrics, Music DNA & Music Flow',
         'Android Auto, Listen Together & 10-Band Equalizer',
       ],
-      driveUrl: 'https://drive.usercontent.google.com/download?id=1LwZdtAtlHaQIjpzEMzXfJhkj3agQ0P7S&export=download&confirm=t',
+      driveUrl: 'https://github.com/ajaymanikandanoff/jx-music/releases/download/v1.1.1/JX-Music.apk',
       teraboxUrl: '',
     },
     {
@@ -44,7 +44,7 @@ window.JX_RELEASES = {
         'Web Audio 10-band EQ, visualizer & local audio file playback',
         'LRCLIB synced lyrics, Music DNA & persistent library',
       ],
-      driveUrl: 'https://drive.usercontent.google.com/download?id=1cx5osgmWQNj_QthR9hPfFfKyBc6QprNk&export=download&confirm=t',
+      driveUrl: 'https://github.com/ajaymanikandanoff/jx-music/releases/download/v1.1.1/JX.Music.Setup.exe',
       teraboxUrl: '',
     },
     {
@@ -62,7 +62,7 @@ window.JX_RELEASES = {
         'Supports MP3, FLAC, WAV, M4A, OGG local laptop files',
         'Export / import JSON library backups anytime',
       ],
-      driveUrl: 'https://drive.usercontent.google.com/download?id=1WYsu1w9VcIx6S86aHZgsyBff5iDK_kb8&export=download&confirm=t',
+      driveUrl: 'https://github.com/ajaymanikandanoff/jx-music/releases/download/v1.1.1/JX.Music.exe',
       teraboxUrl: '',
     },
   ],
