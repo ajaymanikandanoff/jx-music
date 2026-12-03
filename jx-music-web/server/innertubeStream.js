@@ -146,14 +146,20 @@ export async function getVisitorData() {
   return VISITOR_CACHE.value;
 }
 
-function pickBestAudioFormat(formats = [], quality = 'high') {
+function pickBestAudioFormat(formats = [], quality = 'high', preferredContainer = 'any') {
   const audioFormats = formats.filter(
     (f) => f.url && typeof f.mimeType === 'string' && f.mimeType.startsWith('audio/')
   );
   if (!audioFormats.length) return null;
 
+  const pool =
+    preferredContainer === 'm4a'
+      ? audioFormats.filter((f) => f.mimeType.includes('audio/mp4'))
+      : audioFormats;
+  const candidates = pool.length ? pool : audioFormats;
+
   // Prefer mp4/m4a for widest HTML5 <audio> + Web Audio seeking compatibility, or opus/webm
-  const sorted = [...audioFormats].sort((a, b) => {
+  const sorted = [...candidates].sort((a, b) => {
     const aMp4 = a.mimeType.includes('audio/mp4') ? 1 : 0;
     const bMp4 = b.mimeType.includes('audio/mp4') ? 1 : 0;
     if (quality === 'low') {
@@ -187,7 +193,7 @@ async function validateStreamUrl(url, headers) {
   }
 }
 
-async function resolveWithClient(videoId, client, visitorData, quality) {
+async function resolveWithClient(videoId, client, visitorData, quality, preferredContainer = 'any') {
   const headers = {
     'Content-Type': 'application/json',
     'User-Agent': client.userAgent,
@@ -245,7 +251,7 @@ async function resolveWithClient(videoId, client, visitorData, quality) {
     ...(data?.streamingData?.formats || []),
   ];
 
-  const chosen = pickBestAudioFormat(allFormats, quality);
+  const chosen = pickBestAudioFormat(allFormats, quality, preferredContainer);
   if (!chosen?.url) return null;
 
   const mediaHeaders = {
@@ -270,8 +276,13 @@ async function resolveWithClient(videoId, client, visitorData, quality) {
   };
 }
 
-export async function resolveAudioStream(videoId, quality = 'high', ytInstance = null) {
-  const cacheKey = `${videoId}:${quality}`;
+export async function resolveAudioStream(
+  videoId,
+  quality = 'high',
+  ytInstance = null,
+  { preferredContainer = 'any' } = {}
+) {
+  const cacheKey = `${videoId}:${quality}:${preferredContainer}`;
   const cached = STREAM_CACHE.get(cacheKey);
   if (cached && Date.now() - cached.cachedAt < STREAM_TTL_MS) {
     return cached.data;
@@ -281,7 +292,7 @@ export async function resolveAudioStream(videoId, quality = 'high', ytInstance =
 
   for (const client of CLIENTS) {
     try {
-      const result = await resolveWithClient(videoId, client, visitorData, quality);
+      const result = await resolveWithClient(videoId, client, visitorData, quality, preferredContainer);
       if (result) {
         STREAM_CACHE.set(cacheKey, { data: result, cachedAt: Date.now() });
         return result;
