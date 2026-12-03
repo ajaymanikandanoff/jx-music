@@ -119,12 +119,6 @@ fun AboutScreen(
           items =
             listOf(
               Material3SettingsItem(
-                icon = painterResource(R.drawable.website),
-                title = { Text("Website") },
-                description = { Text("ajay-codespace.vercel.app") },
-                onClick = { uriHandler.openUri("https://ajay-codespace.vercel.app") }
-              ),
-              Material3SettingsItem(
                 icon = painterResource(R.drawable.github),
                 title = { Text("GitHub") },
                 description = { Text("ajaymanikandanoff") },

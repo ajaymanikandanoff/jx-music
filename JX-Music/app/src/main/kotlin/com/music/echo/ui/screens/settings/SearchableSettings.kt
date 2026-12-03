@@ -1940,7 +1940,6 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
     SearchableSetting(stringResource(R.string.not_logged_in), null, "LastFM", "settings/lastfm"),
 
     // About Screen - Social & Developer Links
-    SearchableSetting("Website", "ajay-codespace.vercel.app", "About", "settings/about"),
     SearchableSetting("GitHub", "github.com/ajaymanikandanoff", "About", "settings/about"),
     SearchableSetting("Instagram", "@a.jx.y", "About", "settings/about"),
     SearchableSetting("X (Twitter)", "@a_jx_y", "About", "settings/about"),
