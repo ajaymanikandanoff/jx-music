@@ -4,12 +4,11 @@ import {
   Pause,
   Heart,
   ListPlus,
-  Download,
   Dna,
   PlusSquare,
   Trash2,
 } from 'lucide-react';
-import { api } from '../utils/api';
+import { DownloadButton } from './DownloadButton';
 
 export function TrackRow({
   track,
@@ -118,14 +117,7 @@ export function TrackRow({
           </button>
         )}
         {track.videoId && (
-          <a
-            href={api.downloadUrl(track.videoId, track.title)}
-            className="jx-icon-btn"
-            style={{ width: 32, height: 32, textDecoration: 'none' }}
-            title="Download track"
-          >
-            <Download size={14} />
-          </a>
+          <DownloadButton videoId={track.videoId} title={track.title} size={32} iconSize={14} />
         )}
         {onRemove && (
           <button
