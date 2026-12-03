@@ -53,8 +53,8 @@ export const api = {
     }),
   streamUrl: (videoId, quality = 'high') =>
     `${API_BASE}/stream?videoId=${encodeURIComponent(videoId)}&quality=${encodeURIComponent(quality)}`,
-  downloadUrl: (videoId, title = 'track') =>
-    `${API_BASE}/download?videoId=${encodeURIComponent(videoId)}&title=${encodeURIComponent(title)}`,
+  downloadUrl: (videoId, title = 'track', format = 'm4a') =>
+    `${API_BASE}/download?videoId=${encodeURIComponent(videoId)}&title=${encodeURIComponent(title)}&format=${encodeURIComponent(format)}`,
 };
 
 export function formatTime(sec) {
