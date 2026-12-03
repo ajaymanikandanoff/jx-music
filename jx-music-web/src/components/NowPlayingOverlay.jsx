@@ -13,11 +13,11 @@ import {
   ListMusic,
   Dna,
   Sliders,
-  Download,
   Trash2,
   Loader2,
 } from 'lucide-react';
 import { api, formatTime } from '../utils/api';
+import { DownloadButton } from './DownloadButton';
 
 export function NowPlayingOverlay({
   player,
@@ -188,14 +188,7 @@ export function NowPlayingOverlay({
             <Sliders size={17} />
           </button>
           {track.videoId && (
-            <a
-              href={api.downloadUrl(track.videoId, track.title)}
-              className="jx-icon-btn"
-              style={{ textDecoration: 'none' }}
-              title="Download"
-            >
-              <Download size={17} />
-            </a>
+            <DownloadButton videoId={track.videoId} title={track.title} size={38} iconSize={17} />
           )}
         </div>
       </div>
