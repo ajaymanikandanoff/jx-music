@@ -271,7 +271,7 @@ export function AboutModal({ onClose }) {
   const links = [
     { title: 'Download APK & EXE', subtitle: 'Official JX Music Releases', url: releaseUrl },
     { title: 'Website', subtitle: 'ajay-codespace.vercel.app', url: 'https://ajay-codespace.vercel.app' },
-    { title: 'GitHub', subtitle: 'ajaymanikandanoff/music', url: 'https://github.com/ajaymanikandanoff/music' },
+    { title: 'GitHub', subtitle: 'ajaymanikandanoff/jx-music', url: 'https://github.com/ajaymanikandanoff/jx-music' },
     { title: 'Instagram', subtitle: '@a.jx.y', url: 'https://instagram.com/a.jx.y' },
     { title: 'X (Twitter)', subtitle: '@a_jx_y', url: 'https://x.com/a_jx_y' },
   ];
