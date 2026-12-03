@@ -63,6 +63,26 @@ const CLIENTS = [
     deviceModel: 'iPad7,6',
     sendOrigin: false,
   },
+  {
+    name: 'ANDROID_NO_SDK',
+    clientName: 'ANDROID',
+    clientVersion: '21.03.38',
+    clientId: '3',
+    userAgent: 'com.google.android.youtube/21.03.38 (Linux; U; Android 14) gzip',
+    osName: 'Android',
+    osVersion: '14',
+    androidSdkVersion: '34',
+    sendOrigin: false,
+  },
+  {
+    name: 'TVHTML5_SIMPLY_EMBEDDED_PLAYER',
+    clientName: 'TVHTML5_SIMPLY_EMBEDDED_PLAYER',
+    clientVersion: '2.0',
+    clientId: '85',
+    userAgent:
+      'Mozilla/5.0 (PlayStation; PlayStation 4/12.02) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.4 Safari/605.1.15',
+    sendOrigin: false,
+  },
 ];
 
 export async function getVisitorData() {
