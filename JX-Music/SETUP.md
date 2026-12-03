@@ -14,7 +14,7 @@ This document provides instructions for setting up the JX Music project for deve
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/ajaymanikandanoff/music.git
+git clone https://github.com/ajaymanikandanoff/jx-music.git
 cd JX Music
 ```
 

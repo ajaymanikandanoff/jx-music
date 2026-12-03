@@ -237,7 +237,7 @@ Visit the official repository to get started:
 
 ### Android Installation
 
-Download the latest pre-compiled APK from the [Releases Page](https://github.com/ajaymanikandanoff/music/releases/latest).
+Download the latest pre-compiled APK from the [Releases Page](https://github.com/ajaymanikandanoff/jx-music/releases/latest).
 
 <details>
 <summary><b>Building from Source</b></summary>
@@ -246,7 +246,7 @@ Download the latest pre-compiled APK from the [Releases Page](https://github.com
 1. **Clone the Repository**
 
    ```bash
-   git clone https://github.com/ajaymanikandanoff/music.git
+   git clone https://github.com/ajaymanikandanoff/jx-music.git
    cd JX Music
    ```
 
