@@ -6,180 +6,308 @@
     <meta name="theme-color" content="#030402" />
     <meta
       name="description"
-      content="Download JX Music (Neon Edition) for Android (APK) and Windows PC (EXE) or stream instantly on the Web Player."
+      content="Download JX Music Neon Edition — Direct 1-click APK for Android and EXE installer for Windows PC, or stream live on the Web."
     />
-    <title>JX Music Releases — Download Android APK & Windows EXE</title>
+    <title>JX Music — Neon Edition | Official Direct Downloads</title>
     <link rel="icon" type="image/png" href="./jx-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="bg-orb orb-1" aria-hidden="true"></div>
-    <div class="bg-orb orb-2" aria-hidden="true"></div>
+    <!-- Neon Ambient Glows & Subtle Grid -->
+    <div class="neon-grid-bg" aria-hidden="true"></div>
+    <div class="neon-orb orb-lime" aria-hidden="true"></div>
+    <div class="neon-orb orb-cyan" aria-hidden="true"></div>
 
     <header class="topbar">
       <div class="container topbar-inner">
         <a href="#" class="brand">
           <img src="./jx-logo.png" alt="JX Music Logo" />
           <div>
-            <div class="brand-name">
-              JX Music <span class="neon-pill">NEON</span>
+            <div class="brand-title">
+              JX Music <span class="neon-badge">NEON</span>
             </div>
-            <div class="brand-sub">Official Releases • By AJAY</div>
+            <div class="brand-sub">Official Release Hub • By AJAY</div>
           </div>
         </a>
 
         <nav class="nav-links">
           <a href="#downloads">Downloads</a>
           <a href="#features">Features</a>
-          <a href="#install-guide">Install Guide</a>
-          <a id="nav-github" href="https://github.com/ajaymanikandanoff/jx-music" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a id="nav-web-player" class="btn-primary btn-sm" href="https://jx-music-web.vercel.app" target="_blank" rel="noreferrer">
-            Open Web Player
+          <a href="#guide">Install Guide</a>
+          <a href="https://github.com/ajaymanikandanoff/jx-music" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn-neon btn-sm" href="https://jx-music-web.vercel.app" target="_blank" rel="noreferrer">
+            Launch Web Player
           </a>
         </nav>
       </div>
     </header>
 
     <main>
-      <!-- Hero Section -->
+      <!-- Hero -->
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
             <div class="eyebrow">
               <span class="pulse-dot"></span>
-              OFFICIAL RELEASE HUB • <span id="hero-release-tag">v1.1.1 / v1.0.0</span>
+              DIRECT DOWNLOAD READY • ANDROID &amp; WINDOWS
             </div>
             <h1>
-              Ad-Free Music.<br />
-              <span class="accent-text">Android, Windows &amp; Web.</span>
+              Sound in <span class="neon-text">Pure Neon.</span><br />
+              Zero Ads. Zero Limits.
             </h1>
             <p class="hero-desc">
-              Stream ad-free YouTube Music with Apple Liquid Glass visuals, real-time synced lyrics,
-              10-band EQ &amp; DSP, Music DNA backstories, and vertical Music Flow — engineered and redesigned by AJAY.
+              Experience ad-free YouTube Music streaming with Apple Liquid Glass visuals, real-time synced
+              lyrics, 10-band Audio EQ &amp; DSP, Music DNA, and vertical Music Flow — redesigned by AJAY.
             </p>
-            <div class="hero-actions">
-              <a href="#android-apk" class="btn-primary">
-                Download Android APK
+
+            <div class="hero-cta-row">
+              <a
+                class="btn-neon dl-trigger"
+                data-file="JX-Music.apk"
+                href="https://github.com/ajaymanikandanoff/jx-music/releases/download/v1.1.1/JX-Music.apk"
+                download="JX-Music.apk"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download APK (Android)
               </a>
-              <a href="#windows-setup" class="btn-secondary">
-                Download Windows EXE
+
+              <a
+                class="btn-cyber dl-trigger"
+                data-file="JX Music Setup.exe"
+                href="https://github.com/ajaymanikandanoff/jx-music/releases/download/v1.1.1/JX.Music.Setup.exe"
+                download="JX Music Setup.exe"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Download EXE (Windows)
               </a>
-              <a id="hero-web-btn" href="https://jx-music-web.vercel.app" target="_blank" rel="noreferrer" class="btn-ghost">
-                Launch Web App
+
+              <a
+                class="btn-glass"
+                href="https://jx-music-web.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Stream on Web
               </a>
             </div>
+
             <div class="hero-meta">
-              <span>100% Free &amp; Ad-Free</span>
+              <span>1-Click Direct Download</span>
               <span>•</span>
-              <span>Synced Lyrics (LRCLIB)</span>
+              <span>Android 8.0+ (199 MB)</span>
               <span>•</span>
-              <span>1-Click Direct Downloads</span>
+              <span>Windows 10/11 x64 (90.6 MB)</span>
             </div>
           </div>
 
-          <div class="hero-visual liquid-glass">
-            <div class="hero-logo-ring">
-              <img src="./jx-logo-512.png" alt="JX Music Neon Orbit" />
+          <div class="hero-showcase neon-glass">
+            <div class="orbit-wrapper">
+              <div class="orbit-ring"></div>
+              <img src="./jx-logo-512.png" alt="JX Music Neon Emblem" class="orbit-logo" />
             </div>
-            <div class="quick-stats">
-              <div class="stat-pill">
-                <span class="stat-label">Android</span>
-                <span class="stat-value">v1.1.1 APK</span>
+
+            <div class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="showcase-stats">
+              <div class="stat-box">
+                <span class="stat-k">ANDROID APK</span>
+                <span class="stat-v">v1.1.1 • 199 MB</span>
               </div>
-              <div class="stat-pill">
-                <span class="stat-label">Windows x64</span>
-                <span class="stat-value">v1.0.0 EXE</span>
-              </div>
-              <div class="stat-pill">
-                <span class="stat-label">Web Player</span>
-                <span class="stat-value">Live PWA</span>
+              <div class="stat-box">
+                <span class="stat-k">WINDOWS EXE</span>
+                <span class="stat-v">v1.0.0 • 90.6 MB</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Download Cards -->
+      <!-- Direct Downloads Section -->
       <section id="downloads" class="section">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="section-kicker">DIRECT BUILDS</div>
-              <h2>Choose Your Platform</h2>
+              <div class="kicker">ONE-CLICK INSTALLERS</div>
+              <h2>Download JX Music</h2>
             </div>
-            <p class="section-sub">
-              Direct one-click installers for Android and Windows PC.
-            </p>
           </div>
 
-          <div id="download-cards" class="cards-grid"></div>
+          <div class="cards-grid">
+            <!-- Android APK Card -->
+            <article class="dl-card neon-card featured-card">
+              <div class="card-top">
+                <span class="platform-tag">ANDROID APK</span>
+                <span class="size-tag">v1.1.1 • 199.2 MB</span>
+              </div>
+              <h3>JX Music for Android</h3>
+              <div class="file-chip">JX-Music.apk</div>
+              <p class="req">Android 8.0+ • Universal ARM64 / ARMv7</p>
+              <ul class="perk-list">
+                <li>Ad-free YouTube Music streaming &amp; offline downloads</li>
+                <li>Material You &amp; Apple Liquid Glass player styles</li>
+                <li>Word-by-word synced lyrics, Music DNA &amp; Music Flow</li>
+                <li>Android Auto, Listen Together &amp; 10-band Equalizer</li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  class="btn-neon full dl-trigger"
+                  data-file="JX-Music.apk"
+                  href="https://github.com/ajaymanikandanoff/jx-music/releases/download/v1.1.1/JX-Music.apk"
+                  download="JX-Music.apk"
+                >
+                  Direct Download APK (199 MB)
+                </a>
+              </div>
+            </article>
+
+            <!-- Windows EXE Card -->
+            <article class="dl-card neon-card">
+              <div class="card-top">
+                <span class="platform-tag cyan-tag">WINDOWS INSTALLER</span>
+                <span class="size-tag">v1.0.0 • 90.6 MB</span>
+              </div>
+              <h3>JX Music Setup</h3>
+              <div class="file-chip cyan-chip">JX Music Setup.exe</div>
+              <p class="req">Windows 10 / 11 (64-bit) • Desktop Installer</p>
+              <ul class="perk-list">
+                <li>Standalone desktop app with built-in streaming engine</li>
+                <li>Desktop &amp; Start Menu shortcuts included</li>
+                <li>10-band Web Audio EQ, live spectrum visualizer &amp; DSP</li>
+                <li>Local MP3 / FLAC / WAV playback &amp; synced LRCLIB lyrics</li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  class="btn-cyber full dl-trigger"
+                  data-file="JX Music Setup.exe"
+                  href="https://github.com/ajaymanikandanoff/jx-music/releases/download/v1.1.1/JX.Music.Setup.exe"
+                  download="JX Music Setup.exe"
+                >
+                  Direct Download Setup (90.6 MB)
+                </a>
+              </div>
+            </article>
+
+            <!-- Windows Portable EXE Card -->
+            <article class="dl-card neon-card">
+              <div class="card-top">
+                <span class="platform-tag cyan-tag">WINDOWS PORTABLE</span>
+                <span class="size-tag">v1.0.0 • 90.3 MB</span>
+              </div>
+              <h3>JX Music Portable</h3>
+              <div class="file-chip cyan-chip">JX Music.exe</div>
+              <p class="req">Windows 10 / 11 (64-bit) • No Installation Needed</p>
+              <ul class="perk-list">
+                <li>Single portable executable — run from any folder or USB</li>
+                <li>Full Neon Edition UI, MP3/M4A local downloads &amp; DSP</li>
+                <li>Identical InnerTube engine &amp; synced lyrics experience</li>
+                <li>JSON library backup &amp; restore anytime</li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  class="btn-cyber full dl-trigger"
+                  data-file="JX Music.exe"
+                  href="https://github.com/ajaymanikandanoff/jx-music/releases/download/v1.1.1/JX.Music.exe"
+                  download="JX Music.exe"
+                >
+                  Direct Download Portable (90.3 MB)
+                </a>
+              </div>
+            </article>
+
+            <!-- Web App Card -->
+            <article class="dl-card neon-card">
+              <div class="card-top">
+                <span class="platform-tag purple-tag">WEB / PWA</span>
+                <span class="size-tag">Instant • 0 MB</span>
+              </div>
+              <h3>JX Music Web Player</h3>
+              <div class="file-chip purple-chip">jx-music-web.vercel.app</div>
+              <p class="req">Any Browser • Chrome / Edge / Safari / Mobile</p>
+              <ul class="perk-list">
+                <li>Zero install — stream instantly in any modern browser</li>
+                <li>Installable as a Desktop or Mobile PWA</li>
+                <li>Custom neon accent colors, Music DNA &amp; Music Flow</li>
+                <li>Persistent playlists, liked songs &amp; JSON backup/restore</li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  class="btn-glass full"
+                  href="https://jx-music-web.vercel.app"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open JX Music Web Now &rarr;
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Features Grid -->
+      <!-- Features -->
       <section id="features" class="section">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="section-kicker">BUILT FOR LISTENERS</div>
-              <h2>Why JX Music Neon Edition?</h2>
+              <div class="kicker">NEON ENGINE</div>
+              <h2>Built for Pure Listening</h2>
             </div>
           </div>
-
           <div class="features-grid">
-            <div class="feature-card liquid-card">
-              <div class="feature-tag">01</div>
-              <h3>Ad-Free InnerTube Engine</h3>
-              <p>Direct high-bitrate audio resolution with instant seeking, auto-radio queue (JX Brain), and zero ads.</p>
+            <div class="feature-card neon-card">
+              <span class="f-num">01</span>
+              <h3>Ad-Free Streaming</h3>
+              <p>Fast InnerTube audio resolution with zero mid-song ads and instant seeking.</p>
             </div>
-            <div class="feature-card liquid-card">
-              <div class="feature-tag">02</div>
-              <h3>Apple Liquid Glass UI</h3>
-              <p>Adaptive album-art backdrop blur, pure black neon accents, and customizable accent themes.</p>
+            <div class="feature-card neon-card">
+              <span class="f-num">02</span>
+              <h3>Synced Lyrics</h3>
+              <p>Real-time line &amp; word-synced lyrics with tap-to-seek and glowing active lines.</p>
             </div>
-            <div class="feature-card liquid-card">
-              <div class="feature-tag">03</div>
-              <h3>Synced Lyrics &amp; Music DNA</h3>
-              <p>Tap-to-seek LRCLIB word/line lyrics plus instant artist bios and Wikipedia song stories.</p>
+            <div class="feature-card neon-card">
+              <span class="f-num">03</span>
+              <h3>10-Band Audio DSP</h3>
+              <p>Customize 31Hz–16kHz frequencies, playback speed, sleep timer &amp; live visualizer.</p>
             </div>
-            <div class="feature-card liquid-card">
-              <div class="feature-tag">04</div>
-              <h3>10-Band EQ &amp; Local Audio</h3>
-              <p>Tune 31Hz–16kHz frequencies in real time and play local MP3/FLAC/WAV files from your device.</p>
+            <div class="feature-card neon-card">
+              <span class="f-num">04</span>
+              <h3>Music DNA &amp; Flow</h3>
+              <p>Explore track backstories, artist bios, and vertical swipe discovery in Music Flow.</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Install Guide -->
-      <section id="install-guide" class="section">
+      <section id="guide" class="section">
         <div class="container">
           <div class="guide-grid">
-            <div class="guide-card liquid-card">
-              <div class="section-kicker">ANDROID</div>
-              <h3>Installing JX-Music.apk</h3>
+            <div class="guide-card neon-card">
+              <div class="kicker">ANDROID INSTALL</div>
+              <h3>How to Install JX-Music.apk</h3>
               <ol>
-                <li>Click <strong>Download JX-Music.apk</strong> above to start downloading immediately.</li>
-                <li>Tap the downloaded APK file in your notification shade or Files app.</li>
-                <li>If prompted, allow <strong>Install unknown apps</strong> for your browser/file manager.</li>
-                <li>Tap <strong>Install</strong> and enjoy JX Music ad-free!</li>
+                <li>Click <strong>Download APK (Android)</strong> — download begins immediately.</li>
+                <li>Open <code>JX-Music.apk</code> from your browser downloads or Files app.</li>
+                <li>Enable <strong>Install unknown apps</strong> if Android prompts you.</li>
+                <li>Tap <strong>Install</strong> and open JX Music.</li>
               </ol>
             </div>
-            <div class="guide-card liquid-card">
-              <div class="section-kicker">WINDOWS 10 / 11</div>
-              <h3>Running the EXE Installer / Portable</h3>
+            <div class="guide-card neon-card">
+              <div class="kicker">WINDOWS INSTALL</div>
+              <h3>How to Install JX Music Setup.exe</h3>
               <ol>
-                <li>Download <code>JX Music Setup.exe</code> (installer) or <code>JX Music.exe</code> (portable).</li>
-                <li>If Windows SmartScreen appears for indie builds, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
-                <li>Follow the setup wizard (or launch portable directly) and start streaming.</li>
+                <li>Click <strong>Download EXE (Windows)</strong> — download begins immediately.</li>
+                <li>Run <code>JX Music Setup.exe</code> from your Downloads folder.</li>
+                <li>If Windows SmartScreen appears, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
+                <li>Complete the setup wizard and launch JX Music from your Desktop.</li>
               </ol>
             </div>
           </div>
@@ -194,31 +322,36 @@
           <span class="muted"> • Redesigned by AJAY</span>
         </div>
         <div class="footer-links">
-          <a id="footer-github" href="https://github.com/ajaymanikandanoff/jx-music" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/ajaymanikandanoff/jx-music" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://instagram.com/a.jx.y" target="_blank" rel="noreferrer">Instagram</a>
           <a href="https://x.com/a_jx_y" target="_blank" rel="noreferrer">X</a>
         </div>
       </div>
     </footer>
 
-    <!-- Toast / Link Notice Modal -->
-    <div id="notice-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-      <div class="modal-box liquid-glass">
-        <h3 id="notice-title">Mirror Link Uploading Soon</h3>
-        <p id="notice-body">
-          The cloud download link for this build hasn't been added yet. Once uploaded to Google Drive or TeraBox,
-          paste the URL in <code>downloads-config.js</code> and it will activate immediately.
-        </p>
-        <div class="modal-actions">
-          <a id="notice-web-link" href="https://jx-music-web.vercel.app" target="_blank" rel="noreferrer" class="btn-primary btn-sm">
-            Use Web Player Now
-          </a>
-          <button id="notice-close" class="btn-ghost btn-sm" type="button">Close</button>
-        </div>
-      </div>
+    <!-- Download Started Toast -->
+    <div id="dl-toast" class="dl-toast hidden" role="status" aria-live="polite">
+      <span class="pulse-dot"></span>
+      <span id="dl-toast-text">Starting direct download...</span>
     </div>
 
-    <script src="./downloads-config.js"></script>
-    <script src="./app.js"></script>
+    <script>
+      (function () {
+        const toast = document.getElementById('dl-toast');
+        const toastText = document.getElementById('dl-toast-text');
+        let timer;
+        document.querySelectorAll('.dl-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const file = btn.getAttribute('data-file') || 'file';
+            if (toast && toastText) {
+              toastText.textContent = 'Starting direct download: ' + file;
+              toast.classList.remove('hidden');
+              clearTimeout(timer);
+              timer = setTimeout(() => toast.classList.add('hidden'), 4000);
+            }
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
