@@ -66,7 +66,7 @@ object OpenRouterService {
         if (anthropic) {
           addHeader("anthropic-version", ANTHROPIC_VERSION)
         } else {
-          addHeader("HTTP-Referer", "https://github.com/ajaymanikandanoff/music")
+          addHeader("HTTP-Referer", "https://github.com/ajaymanikandanoff/jx-music")
           addHeader("X-Title", "JX Music")
         }
       }

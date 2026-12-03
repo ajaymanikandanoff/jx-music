@@ -299,7 +299,7 @@ fun DiscordSettings(
   val (button2CustomUrl) =
     rememberPreference(
       key = DiscordActivityButton2CustomUrlKey,
-      defaultValue = "https://github.com/ajaymanikandanoff/music",
+      defaultValue = "https://github.com/ajaymanikandanoff/jx-music",
     )
 
   val (activityType, onActivityTypeChange) =
@@ -1289,7 +1289,7 @@ fun RichPresence(
   button2Label: String = "Go to JX Music",
   button2Enabled: Boolean = true,
   button2UrlSource: String = "custom",
-  button2CustomUrl: String = "https://github.com/ajaymanikandanoff/music",
+  button2CustomUrl: String = "https://github.com/ajaymanikandanoff/jx-music",
   isPlaying: Boolean = false,
 ) {
   val context = LocalContext.current

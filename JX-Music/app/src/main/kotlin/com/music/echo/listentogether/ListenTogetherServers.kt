@@ -20,7 +20,7 @@ data class ListenTogetherServer(
 
 object ListenTogetherServers {
   private const val SERVER_JSON_URL =
-    "https://raw.githubusercontent.com/ajaymanikandanoff/music/refs/heads/main/app/server.json"
+    "https://raw.githubusercontent.com/ajaymanikandanoff/jx-music/refs/heads/main/app/server.json"
 
   private val _servers =
     MutableStateFlow(

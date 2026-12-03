@@ -103,7 +103,7 @@ fun CommitScreen(navController: NavController, scrollBehavior: TopAppBarScrollBe
       try {
         val url =
           URL(
-            "https://api.github.com/repos/ajaymanikandanoff/music/commits?branch=main&per_page=50"
+            "https://api.github.com/repos/ajaymanikandanoff/jx-music/commits?branch=main&per_page=50"
           )
         val json = url.openStream().bufferedReader().use { it.readText() }
         val array = JSONArray(json)
