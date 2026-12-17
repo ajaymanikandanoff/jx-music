@@ -44,6 +44,7 @@ constructor(
   val filter = MutableStateFlow<YouTube.SearchFilter?>(null)
   var summaryPage by mutableStateOf<SearchSummaryPage?>(null)
   val viewStateMap = mutableStateMapOf<String, ItemsPage?>()
+  private val loadingMoreFilters = mutableSetOf<String>()
 
   init {
     viewModelScope.launch {
@@ -95,13 +96,17 @@ constructor(
   }
 
   fun loadMore() {
-    val filter = filter.value?.value
+    val filter = filter.value?.value ?: return
+    val currentPage = viewStateMap[filter] ?: return
+    val continuation = currentPage.continuation ?: return
+    if (!loadingMoreFilters.add(filter)) return
+
     viewModelScope.launch {
-      if (filter == null) return@launch
-      val viewState = viewStateMap[filter] ?: return@launch
-      val continuation = viewState.continuation
-      if (continuation != null) {
-        val searchResult = YouTube.searchContinuation(continuation).getOrNull() ?: return@launch
+      try {
+        val searchResult =
+          YouTube.searchContinuation(continuation)
+            .onFailure { reportException(it) }
+            .getOrNull() ?: return@launch
         val hideExplicit = context.dataStore.get(HideExplicitKey, false)
         val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
         val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, false)
@@ -113,8 +118,12 @@ constructor(
               else items.filterVideoSongs(hideVideoSongs)
             }
             .filterYoutubeShorts(hideYoutubeShorts)
+        val latestPage = viewStateMap[filter] ?: return@launch
+        if (latestPage.continuation != continuation) return@launch
         viewStateMap[filter] =
-          ItemsPage((viewState.items + newItems).distinctBy { it.id }, searchResult.continuation)
+          ItemsPage((latestPage.items + newItems).distinctBy { it.id }, searchResult.continuation)
+      } finally {
+        loadingMoreFilters.remove(filter)
       }
     }
   }

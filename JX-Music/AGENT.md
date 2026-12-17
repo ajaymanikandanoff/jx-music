@@ -230,6 +230,9 @@ widget/         Home-screen widget
 - Shimmer loading placeholders (`ui/component/shimmer/`, `libs.shimmer`) are
   the standard loading-state pattern — use them for new async-loading UI
   instead of spinners.
+- Search results use a compact 16dp search field, static 12dp filter chips,
+  and non-animated result rows for smoother scrolling. Keep deduplication in
+  the ViewModel and guard pagination requests against duplicate in-flight work.
 
 ## Commit message format (required)
 
