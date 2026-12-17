@@ -184,6 +184,7 @@ fun OnlineSearchResult(
     remember(searchFilter) {
       derivedStateOf { searchFilter?.value?.let { viewModel.viewStateMap[it] } }
     }
+  val filteredItems = itemsPage?.items.orEmpty()
 
   LaunchedEffect(lazyListState) {
     snapshotFlow { lazyListState.layoutInfo.visibleItemsInfo.any { it.key == "loading" } }
@@ -264,8 +265,7 @@ fun OnlineSearchResult(
                 }
               },
               onLongClick = longClick,
-            )
-            .animateItem(),
+            ),
       )
     }
 
@@ -308,7 +308,7 @@ fun OnlineSearchResult(
       keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
       keyboardActions = KeyboardActions(onSearch = { onSearch(query.text) }),
       singleLine = true,
-      shape = RoundedCornerShape(28.dp),
+      shape = RoundedCornerShape(16.dp),
       colors =
         OutlinedTextFieldDefaults.colors(
           focusedContainerColor =
@@ -317,8 +317,8 @@ fun OnlineSearchResult(
           unfocusedContainerColor =
             if (pureBlack) MaterialTheme.colorScheme.surface
             else MaterialTheme.colorScheme.surfaceContainerHigh,
-          focusedBorderColor = Color.Transparent,
-          unfocusedBorderColor = Color.Transparent
+          focusedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.24f),
+          unfocusedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
         ),
       modifier =
         Modifier.fillMaxWidth()
@@ -382,10 +382,10 @@ fun OnlineSearchResult(
             }
           } else {
             itemsIndexed(
-              items = itemsPage?.items.orEmpty().distinctBy { it.id },
+              items = filteredItems,
               key = { _, it -> "filtered_${it.id}" },
             ) { index, item ->
-              ytItemContent(item, index, itemsPage?.items.orEmpty().distinctBy { it.id }.size)
+              ytItemContent(item, index, filteredItems.size)
             }
 
             if (itemsPage?.continuation != null) {

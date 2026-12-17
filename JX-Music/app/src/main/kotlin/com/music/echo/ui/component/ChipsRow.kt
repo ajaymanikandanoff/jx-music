@@ -1,11 +1,7 @@
 package echo.music.iad1tya.ui.component
 
 import android.annotation.SuppressLint
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
@@ -72,17 +68,6 @@ fun <E> ChipsRow(
     chips.forEach { (value, label) ->
       val isSelected = currentValue == value
 
-      val cornerRadius by
-        animateDpAsState(
-          targetValue = 12.dp,
-          animationSpec =
-            spring(
-              dampingRatio = Spring.DampingRatioMediumBouncy,
-              stiffness = Spring.StiffnessMedium
-            ),
-          label = "corner_radius"
-        )
-
       FilterChip(
         label = { Text(label) },
         selected = isSelected,
@@ -106,16 +91,8 @@ fun <E> ChipsRow(
           } else {
             null
           },
-        shape = RoundedCornerShape(cornerRadius),
+        shape = RoundedCornerShape(12.dp),
         border = null,
-        modifier =
-          Modifier.animateContentSize(
-            animationSpec =
-              spring(
-                dampingRatio = Spring.DampingRatioMediumBouncy,
-                stiffness = Spring.StiffnessMedium
-              )
-          )
       )
 
       Spacer(Modifier.width(8.dp))
@@ -228,17 +205,6 @@ fun <Int> ChoiceChipsRow(
       chips.forEach { (value, label) ->
         val isSelected = currentValue == value
 
-        val cornerRadius by
-          animateDpAsState(
-            targetValue = 12.dp,
-            animationSpec =
-              spring(
-                dampingRatio = Spring.DampingRatioMediumBouncy,
-                stiffness = Spring.StiffnessMedium
-              ),
-            label = "corner_radius"
-          )
-
         FilterChip(
           label = { Text(label) },
           selected = isSelected,
@@ -262,17 +228,9 @@ fun <Int> ChoiceChipsRow(
             } else {
               null
             },
-          shape = RoundedCornerShape(cornerRadius),
+          shape = RoundedCornerShape(12.dp),
           border = null,
-          modifier =
-            Modifier.padding(horizontal = 4.dp)
-              .animateContentSize(
-                animationSpec =
-                  spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessMedium
-                  )
-              )
+          modifier = Modifier.padding(horizontal = 4.dp)
         )
       }
     }
